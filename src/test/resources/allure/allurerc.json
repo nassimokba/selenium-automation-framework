@@ -1,0 +1,14 @@
+{
+  "name": "Selenium Automation Framework",
+  "output": "./reports",
+  "historyPath": ".allure/allure-history.jsonl",
+  "historyLimit": 20,
+  "plugins": {
+    "allure2": {
+      "options": {
+        "reportName": "Selenium Automation Framework",
+        "singleFile": false
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Selenium Automation Framework",
+  "output": "./reports",
+  "plugins": {
+    "allure2": {
+      "options": {
+        "reportName": "Selenium Automation Framework",
+        "singleFile": false
+      }
+    }
+  }
+}
