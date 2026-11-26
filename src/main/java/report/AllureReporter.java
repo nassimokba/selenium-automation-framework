@@ -16,10 +16,12 @@ import report.model.ReportConfig;
 import report.model.Scenario;
 import report.model.StepScenario;
 import utils.LoggerUtils;
+import utils.OSUtils;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -29,11 +31,13 @@ public class AllureReporter implements IReporter {
     private Logger logger = LoggerUtils.getLogger(AllureReporter.class);
     private AllureLifecycle allureReport;
     private AllureExternalKey key;
+    private ReportConfig reportConfig;
     private Path reportPath;
     private Path reportArtifactsPath;
 
     @Override
     public void createReport(ReportConfig reportConfig) {
+        this.reportConfig = reportConfig;
         this.reportPath = reportConfig.getReportPath();
         this.reportArtifactsPath = reportConfig.getReportArtifactsPath();
         allureReport = new AllureLifecycle(new FileSystemResultsWriter(reportArtifactsPath));
@@ -81,29 +85,23 @@ public class AllureReporter implements IReporter {
     }
 
     @Override
-    public Path getReportArtifactsPath() { return reportArtifactsPath; }
+    public Path getReportArtifactsPath() {
+        return reportArtifactsPath;
+    }
 
     @Override
     public void writeReport() {
         allureReport.writeTest(key);
-        generateHTML();
+        generateHTML(reportConfig.getAllureLiveConfigPath());
     }
 
-    public void generateHTML() {
-        Path cli = Path.of("target", "allure-cli", "allure-2.44.0", "bin", "allure").toAbsolutePath();
+    @Override
+    public void generateReport() {
+        generateHTML(reportConfig.getAllureConfigPath());
 
-        cli.toFile().setExecutable(true);
-        try {
-            Process process = new ProcessBuilder(
-                    cli.toString(), "generate", reportPath.toString(), "--clean", "-o", reportPath.toString())
-                    .inheritIO()
-                    .start();
-            if (process.waitFor() != 0) logger.error("Cannot generate {} file", reportPath.toString());
-        } catch (IOException e) {
-            logger.warn("Allure report CLI not found.");
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
+        String path = reportPath.toString().replace('\\', '/');
+        String openCommand = String.format(".node/node_modules/.bin/allure open \"%s\"", path);
+        logger.info("To open the report, run this command in your terminal: {}", openCommand);
     }
 
     private void addAttachements(Scenario scenario) {
@@ -130,5 +128,43 @@ public class AllureReporter implements IReporter {
             default:
                 return Status.BROKEN;
         }
+    }
+
+    public void generateHTML(Path config) {
+        Path projectRoot = Path.of("").toAbsolutePath();
+        List<String> command = buildCommand(projectRoot, config);
+        try {
+            Process process = new ProcessBuilder(command)
+                    .directory(projectRoot.toFile())
+                    .inheritIO()
+                    .start();
+            if (process.waitFor() != 0) {
+                logger.error("Cannot generate report in {}", reportPath);
+            }
+        } catch (IOException e) {
+            logger.warn("Allure 3 CLI not found. Is Node.js installed and `npm install` done?");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    private List<String> buildCommand(Path projectRoot, Path config) {
+        String binaryName = "allure";
+        if (OSUtils.isWindows()) binaryName = "allure.cmd";
+        Path allureBin = projectRoot.resolve(".node/node_modules/.bin").resolve(binaryName);
+
+        List<String> command = new ArrayList<>();
+        if (OSUtils.isWindows()) {
+            command.add("cmd");
+            command.add("/c");
+        }
+
+        command.addAll(List.of(
+                allureBin.toString(), "generate",
+                reportArtifactsPath.toString(),
+                "--output", reportPath.toString(),
+                "--config", projectRoot.resolve(config).toString(),
+                "--clean"));
+        return command;
     }
 }
