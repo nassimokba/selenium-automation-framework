@@ -102,6 +102,7 @@ public class TestEventListenerPlugin implements ConcurrentEventListener {
 
     public void onTestRunFinished(TestRunFinished testRunFinished) {
         logger.debug("onTestRunFinished");
+        globalExecutionContext.endExecution();
     }
 
     private Scenario getCurrentScenario() {
