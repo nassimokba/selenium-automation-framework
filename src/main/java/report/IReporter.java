@@ -16,4 +16,6 @@ public interface IReporter {
     Path getReportArtifactsPath();
 
     void writeReport();
+
+    void generateReport();
 }

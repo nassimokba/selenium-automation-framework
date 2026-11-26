@@ -13,9 +13,7 @@ import report.model.Scenario;
 import report.model.StepScenario;
 import utils.LoggerUtils;
 
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.*;
 
 @Component
@@ -25,6 +23,16 @@ public class ExtentReporter implements IReporter {
     private Logger logger = LoggerUtils.getLogger(ExtentReporter.class);
     private ExtentReports extent;
     private ReportConfig reportConfig;
+
+    private static String addCustomCss() {
+        return """
+                textarea {
+                    field-sizing: content;
+                    width: 100%;
+                    resize: none;
+                }
+                """;
+    }
 
     @Override
     public void createReport(ReportConfig reportConfig) {
@@ -59,12 +67,19 @@ public class ExtentReporter implements IReporter {
         }
         logger.info("createScenario {}", scenario.getId());
     }
+
     @Override
-    public Path getReportArtifactsPath() { return reportConfig.getReportArtifactsPath(); }
+    public Path getReportArtifactsPath() {
+        return reportConfig.getReportArtifactsPath();
+    }
 
     @Override
     public void writeReport() {
         extent.flush();
+    }
+
+    @Override
+    public void generateReport() {
     }
 
     @Override
@@ -115,15 +130,5 @@ public class ExtentReporter implements IReporter {
         html.append("</ol>");
 
         return html.toString();
-    }
-
-    private static String addCustomCss() {
-        return """
-                textarea {
-                    field-sizing: content;
-                    width: 100%;
-                    resize: none;
-                }
-                """;
     }
 }
