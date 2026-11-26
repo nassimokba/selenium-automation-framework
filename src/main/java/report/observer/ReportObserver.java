@@ -10,6 +10,7 @@ import report.model.Scenario;
 import utils.DirectoryUtils;
 import utils.FileUtils;
 import utils.LoggerUtils;
+
 import java.nio.file.Path;
 
 @Component
@@ -48,6 +49,11 @@ public class ReportObserver implements ExecutionObserver {
         }
         reporter.createScenario(scenario);
         reporter.writeReport();
+    }
+
+    @Override
+    public void onExecutionFinished(ReportConfig reportConfig) {
+        if (reportConfig.isAllure()) reporter.generateReport();
     }
 
     private void initReport() {
