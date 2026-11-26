@@ -8,17 +8,27 @@ UI test automation framework built with Selenium, Spring and Cucumber.
 
 ## Tech stack
 
-- [Selenium WebDriver](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.selenium.dev/&ved=2ahUKEwjr_pTnvoqXAxWhzwIHHafTMG8QFnoECCcQAQ&usg=AOvVaw38IyEsg2ARkRX6lSh_KzqM)
+- [Selenium WebDriver](https://www.selenium.dev/)
 - [Spring Framework](https://spring.io/projects/spring-framework)
 - [Cucumber](https://cucumber.io/)
 - [TestNG](https://testng.org/)
 - [Maven](https://maven.apache.org/)
+- [Allure Report 3](https://allurereport.org/)
 - [Extent Reports](https://extentreports.com/)
 - [GitHub Actions](https://github.com/features/actions)
 
 ## Running locally
 
-**Prerequisites:** JDK, Maven, Allure CLI, Firefox, Chrome or Edge (the browser is set in `config.properties`).
+**Prerequisites:** JDK, Maven, Node.js, Firefox, Chrome or Edge (the browser is set in `config.properties`).
+
+**One-time setup** (installs the pinned Allure version):
+
+```bash
+cd .node
+npm install
+```
+
+**Run the tests:**
 
 ```bash
 # Run all features
@@ -34,19 +44,27 @@ mvn test -Dtest=AllFeaturesRunner -Dcucumber.features=src/test/resources/feature
 mvn test -Dtest=AllFeaturesRunner -Dcucumber.filter.tags="@login"
 mvn test -Dtest=AllFeaturesRunner -Dcucumber.filter.tags="@create_booking"
 ```
-**ExtentReports:**
-Each run writes its report to a timestamped folder under `output/`.
+
+## Reports
+
+The reporter is selected in `config.properties` (`report.type=allure` or `extent`).
 
 **Allure:**
-Each run writes its report in `output/allure-report` folder
+
+HTML report is generated automatically while the tests run and
+refreshed after each scenario. When the run ends, the framework prints the command to open it:
+
 ```bash
-# Run to generate Allure report
-allure generate output/<timestamp> --clean -o output/allure-report
+.node/node_modules/.bin/allure open "reports/<timestamp>_allure"
 ```
-```bash
-# Run to open Allure generated report
-allure open output/allure-report   
-```
+
+Run history (trends, flaky and new tests) is stored in `.allure/history.jsonl`,
+which gains one line per run. Keep that file between runs to keep the history.
+
+**ExtentReports:**
+
+Each test run generates an HTML report in a timestamped folder under the path set by `report.output.path` in
+`config.properties`. It is refreshed after every scenario, so you can watch it grow.
 
 ## Author
 
