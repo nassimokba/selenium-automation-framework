@@ -3,8 +3,6 @@ package report.observer;
 import report.model.ReportConfig;
 import report.model.Scenario;
 
-import java.nio.file.Path;
-
 public interface ExecutionObserver {
 
     void onExecutionStarted(ReportConfig reportConfig);
@@ -12,4 +10,6 @@ public interface ExecutionObserver {
     void onScenarioStarted(Scenario scenario);
 
     void onScenarioFinished(Scenario scenario);
+
+    void onExecutionFinished(ReportConfig reportConfig);
 }
