@@ -1,0 +1,9 @@
+{
+  "name": "selenium-automation-framework-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Allure 3 report tooling for the Java test framework",
+  "devDependencies": {
+    "allure": "^3.22.1"
+  }
+}
