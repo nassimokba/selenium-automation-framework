@@ -9,6 +9,7 @@ import report.model.Scenario;
 import report.observer.ReportObserver;
 import utils.DateUtils;
 import utils.DirectoryUtils;
+
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -58,6 +59,10 @@ public class GlobalExecutionContext {
 
     public void endScenario(Scenario scenario) {
         reportObserver.onScenarioFinished(scenario);
+    }
+
+    public void endExecution() {
+        reportObserver.onExecutionFinished(reportConfig);
     }
 
     public void addFeature(Feature feature) {
