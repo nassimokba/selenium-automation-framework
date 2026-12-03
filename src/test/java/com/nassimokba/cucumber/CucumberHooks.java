@@ -1,4 +1,4 @@
-package cucumber;
+package com.nassimokba.cucumber;
 
 import com.nassimokba.context.GlobalExecutionContext;
 import com.nassimokba.report.MimeType;

@@ -1,4 +1,4 @@
-package cucumber.plugin;
+package com.nassimokba.cucumber.plugin;
 
 import com.nassimokba.context.GlobalExecutionContext;
 import com.nassimokba.context.SpringContext;

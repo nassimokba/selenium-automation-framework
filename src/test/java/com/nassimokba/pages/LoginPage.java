@@ -1,4 +1,4 @@
-package pages;
+package com.nassimokba.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
@@ -38,8 +38,7 @@ public class LoginPage extends ShadyMeadowsBasePage {
         try {
             By errorMessageLocator = By.xpath("//div[contains(@role, \"alert\")]");
             waitUntil(presenceOfElementLocated(errorMessageLocator));
-        }
-        catch (TimeoutException timeoutException) {
+        } catch (TimeoutException timeoutException) {
             isInvalidCredentialsMessageIsShown = false;
         }
         return isInvalidCredentialsMessageIsShown;

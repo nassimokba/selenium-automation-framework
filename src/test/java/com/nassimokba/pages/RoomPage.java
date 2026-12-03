@@ -1,4 +1,4 @@
-package pages;
+package com.nassimokba.pages;
 
 import com.nassimokba.utils.DateUtils;
 import org.openqa.selenium.By;

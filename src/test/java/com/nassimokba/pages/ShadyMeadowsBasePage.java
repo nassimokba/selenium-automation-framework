@@ -1,4 +1,4 @@
-package pages;
+package com.nassimokba.pages;
 
 import com.nassimokba.webdriver.RobustWebdriver;
 import com.nassimokba.webdriver.WebdriverManager;

@@ -2,7 +2,7 @@
 <suite name="Suite" parallel="methods" thread-count="2">
     <test name="test">
         <classes>
-            <class name="cucumber.runners.BookingFeatureRunner"/>
+            <class name="com.nassimokba.cucumber.runners.BookingFeatureRunner"/>
         </classes>
     </test>
 </suite>

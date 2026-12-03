@@ -1,4 +1,4 @@
-package steps;
+package com.nassimokba.steps;
 
 import com.nassimokba.utils.DateUtils;
 import io.cucumber.java.en.Given;

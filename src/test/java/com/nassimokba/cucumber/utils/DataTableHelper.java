@@ -1,6 +1,7 @@
-package cucumber.utils;
+package com.nassimokba.cucumber.utils;
 
 import io.cucumber.datatable.DataTable;
+
 import java.util.List;
 import java.util.Map;
 

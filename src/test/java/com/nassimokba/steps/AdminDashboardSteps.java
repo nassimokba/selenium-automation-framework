@@ -1,4 +1,4 @@
-package steps;
+package com.nassimokba.steps;
 
 import com.nassimokba.utils.LoggerUtils;
 import io.cucumber.java.en.Then;

@@ -1,4 +1,4 @@
-package pages;
+package com.nassimokba.pages;
 
 import org.openqa.selenium.By;
 import org.springframework.stereotype.Component;
