@@ -12,11 +12,11 @@ public class ScenarioEventRecorder implements BrowserEventObserver {
 
     @Override
     public void onNetworkError(NetworkError error) {
-        context.getCurrentScenario().addNetworkError(error);
+        context.getCurrentScenario().addNetworkError(error.toString());
     }
 
     @Override
     public void onConsoleError(ConsoleError error) {
-        context.getCurrentScenario().addConsoleError(error);
+        context.getCurrentScenario().addConsoleError(error.toString());
     }
 }

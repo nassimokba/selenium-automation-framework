@@ -1,9 +1,9 @@
 package com.nassimokba.context;
 
-import com.nassimokba.report.model.Feature;
-import com.nassimokba.report.model.ReportConfig;
-import com.nassimokba.report.model.Scenario;
-import com.nassimokba.report.observer.ReportObserver;
+import com.nassimokba.model.Feature;
+import com.nassimokba.model.ReportConfig;
+import com.nassimokba.model.Scenario;
+import com.nassimokba.observer.ReportObserver;
 import com.nassimokba.utils.DateUtils;
 import com.nassimokba.utils.DirectoryUtils;
 import lombok.Getter;

@@ -1,12 +1,10 @@
 package com.nassimokba.webdriver.bidi;
 
 import lombok.Getter;
-import lombok.ToString;
 
 import java.time.Instant;
 
 @Getter
-@ToString
 public class NetworkError {
     private final Instant timestamp;
     private final String method;
