@@ -1,8 +1,8 @@
 package steps;
 
+import com.nassimokba.utils.DateUtils;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
-import utils.DateUtils;
 
 public class HomePageSteps extends BaseStep {
 

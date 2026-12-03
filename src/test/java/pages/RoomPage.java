@@ -1,10 +1,10 @@
 package pages;
 
+import com.nassimokba.utils.DateUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.springframework.stereotype.Component;
-import utils.DateUtils;
 
 import java.util.List;
 
@@ -78,8 +78,8 @@ public class RoomPage extends ShadyMeadowsBasePage {
             By errorMessageLocator = By.xpath("//div[@class=\"card-body\"]//div[@role=\"alert\"]");
             waitUntil(visibilityOfElementLocated(errorMessageLocator));
             isErrorMessageShown = true;
+        } catch (TimeoutException te) {
         }
-        catch (TimeoutException te) {}
         return isErrorMessageShown;
     }
 

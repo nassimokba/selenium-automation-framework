@@ -1,13 +1,14 @@
 package pages;
 
+import com.nassimokba.webdriver.RobustWebdriver;
+import com.nassimokba.webdriver.WebdriverManager;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import webdriver.RobustWebdriver;
-import webdriver.WebdriverManager;
+
 import java.time.Duration;
 
 public class ShadyMeadowsBasePage {

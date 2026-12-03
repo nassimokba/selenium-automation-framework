@@ -1,15 +1,13 @@
 package steps;
 
+import com.nassimokba.utils.LoggerUtils;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.slf4j.Logger;
 import org.testng.Assert;
-import pages.LoginPage;
-import pages.ShadyMeadows;
-import utils.LoggerUtils;
 
 public class LoginPageSteps extends BaseStep {
-    
+
     private Logger logger = LoggerUtils.getLogger(LoginPageSteps.class);
 
     @And("I am on the Login page")

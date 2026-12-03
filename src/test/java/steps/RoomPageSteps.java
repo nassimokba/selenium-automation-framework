@@ -1,18 +1,16 @@
 package steps;
 
+import com.nassimokba.utils.DateUtils;
 import cucumber.utils.DataTableHelper;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.testng.Assert;
-import pages.RoomPage;
-import pages.ShadyMeadows;
-import utils.DateUtils;
 
 public class RoomPageSteps extends BaseStep {
 
     @And("I land in the room page")
-    public void roomPage(){
+    public void roomPage() {
         shadyMeadows.roomPage().waitForPageToBeLoaded();
     }
 
@@ -29,7 +27,7 @@ public class RoomPageSteps extends BaseStep {
     }
 
     @And("I enter booking information:")
-    public void enterBookingInformation(DataTable bookingInformation){
+    public void enterBookingInformation(DataTable bookingInformation) {
         int rowCount = DataTableHelper.rowCount(bookingInformation);
         for (int row = 0; row < rowCount; ++row) {
             String firstName = DataTableHelper.getColumnFromRow(bookingInformation, "FIRST_NAME", row);

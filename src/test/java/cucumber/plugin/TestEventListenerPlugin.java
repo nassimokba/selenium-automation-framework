@@ -1,17 +1,17 @@
 package cucumber.plugin;
 
-import context.GlobalExecutionContext;
-import context.SpringContext;
+import com.nassimokba.context.GlobalExecutionContext;
+import com.nassimokba.context.SpringContext;
+import com.nassimokba.report.factory.FeatureFactory;
+import com.nassimokba.report.factory.ScenarioFactory;
+import com.nassimokba.report.factory.StepScenarioFactory;
+import com.nassimokba.report.model.Feature;
+import com.nassimokba.report.model.Scenario;
+import com.nassimokba.report.model.StepScenario;
+import com.nassimokba.utils.LoggerUtils;
 import io.cucumber.plugin.ConcurrentEventListener;
 import io.cucumber.plugin.event.*;
 import org.slf4j.Logger;
-import report.factory.FeatureFactory;
-import report.factory.ScenarioFactory;
-import report.factory.StepScenarioFactory;
-import report.model.Feature;
-import report.model.Scenario;
-import report.model.StepScenario;
-import utils.LoggerUtils;
 
 import java.net.URI;
 import java.time.Instant;

@@ -1,10 +1,8 @@
 package steps;
 
+import com.nassimokba.utils.LoggerUtils;
 import io.cucumber.java.en.Then;
 import org.slf4j.Logger;
-import pages.AdminDashboardPage;
-import pages.ShadyMeadows;
-import utils.LoggerUtils;
 
 public class AdminDashboardSteps extends BaseStep {
 

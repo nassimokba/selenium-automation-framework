@@ -3,7 +3,6 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.springframework.stereotype.Component;
-import utils.DateUtils;
 
 import java.util.List;
 
@@ -40,7 +39,7 @@ public class HomePage extends ShadyMeadowsBasePage {
         checkAvailabilityButton.click();
     }
 
-    public void selectAvailableRoom(){
+    public void selectAvailableRoom() {
         By accomodationsLocator = By.id("rooms");
         WebElement accomodationsSection = waitUntil(presenceOfElementLocated(accomodationsLocator));
         scrollToCenter(accomodationsSection);
