@@ -7,7 +7,13 @@ import org.springframework.test.context.ContextConfiguration;
 
 @CucumberContextConfiguration
 @ContextConfiguration(classes = CucumberTestConfig.class)
-@ComponentScan(basePackages = {"com/nassimokba/webdriver", "com/nassimokba/context", "com/nassimokba/report", "com/nassimokba/pages"})
+@ComponentScan(basePackages = {
+        "com.nassimokba.webdriver",
+        "com.nassimokba.context",
+        "com.nassimokba.observer",
+        "com.nassimokba.model",
+        "com.nassimokba.report",
+        "com.nassimokba.pages"})
 @PropertySource("classpath:config.properties")
 public class CucumberTestConfig {
 }

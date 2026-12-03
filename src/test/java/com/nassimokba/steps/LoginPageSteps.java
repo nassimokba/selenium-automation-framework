@@ -1,14 +1,13 @@
 package com.nassimokba.steps;
 
-import com.nassimokba.utils.LoggerUtils;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
-import org.slf4j.Logger;
+import lombok.extern.slf4j.Slf4j;
 import org.testng.Assert;
 
+@Slf4j
 public class LoginPageSteps extends BaseStep {
 
-    private Logger logger = LoggerUtils.getLogger(LoginPageSteps.class);
 
     @And("I am on the Login page")
     public void loginPage() {

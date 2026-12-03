@@ -1,15 +1,14 @@
 package com.nassimokba.cucumber;
 
+import com.nassimokba.MimeType;
 import com.nassimokba.context.GlobalExecutionContext;
-import com.nassimokba.report.MimeType;
-import com.nassimokba.report.factory.AttachmentFactory;
-import com.nassimokba.utils.LoggerUtils;
+import com.nassimokba.factory.AttachmentFactory;
 import com.nassimokba.webdriver.WebdriverManager;
 import com.nassimokba.webdriver.bidi.BrowserMonitor;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
-import org.slf4j.Logger;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 
@@ -17,9 +16,8 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 
+@Slf4j
 public class CucumberHooks {
-
-    private Logger logger = LoggerUtils.getLogger(CucumberHooks.class);
 
     @Value("${base.url}")
     private String baseUrl;
@@ -46,7 +44,7 @@ public class CucumberHooks {
         browserMonitor.stop();
     }
 
-    private void handleFailedScenario(com.nassimokba.report.model.Scenario scenario) {
+    private void handleFailedScenario(com.nassimokba.model.Scenario scenario) {
         try {
             String screenshotPath = scenario.getPath().toString();
             File screenshot = webdriverManager.getWebdriver()

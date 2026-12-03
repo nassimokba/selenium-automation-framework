@@ -2,26 +2,25 @@ package com.nassimokba.cucumber.plugin;
 
 import com.nassimokba.context.GlobalExecutionContext;
 import com.nassimokba.context.SpringContext;
-import com.nassimokba.report.factory.FeatureFactory;
-import com.nassimokba.report.factory.ScenarioFactory;
-import com.nassimokba.report.factory.StepScenarioFactory;
-import com.nassimokba.report.model.Feature;
-import com.nassimokba.report.model.Scenario;
-import com.nassimokba.report.model.StepScenario;
-import com.nassimokba.utils.LoggerUtils;
+import com.nassimokba.factory.FeatureFactory;
+import com.nassimokba.factory.ScenarioFactory;
+import com.nassimokba.factory.StepScenarioFactory;
+import com.nassimokba.model.Feature;
+import com.nassimokba.model.Scenario;
+import com.nassimokba.model.StepScenario;
 import io.cucumber.plugin.ConcurrentEventListener;
 import io.cucumber.plugin.event.*;
-import org.slf4j.Logger;
+import lombok.extern.slf4j.Slf4j;
 
 import java.net.URI;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+@Slf4j
 public class TestEventListenerPlugin implements ConcurrentEventListener {
 
     private final Map<URI, Feature> features = new LinkedHashMap<>();
-    private Logger logger = LoggerUtils.getLogger(TestEventListenerPlugin.class);
     private GlobalExecutionContext globalExecutionContext;
 
     @Override
@@ -38,7 +37,7 @@ public class TestEventListenerPlugin implements ConcurrentEventListener {
     }
 
     private void onWriteEvent(WriteEvent writeEvent) {
-        logger.debug("onWriteEvent");
+        log.debug("onWriteEvent");
     }
 
     private void onEmbedEvent(EmbedEvent embedEvent) {
@@ -70,7 +69,7 @@ public class TestEventListenerPlugin implements ConcurrentEventListener {
             StepScenario stepScenario = StepScenarioFactory.buildStep(testStep.getTestStep());
             Scenario currentScenario = getCurrentScenario();
             currentScenario.addStep(stepScenario);
-            logger.debug("onTestStepStarted - {} {}", stepScenario.getKeyword(), stepScenario.getText());
+            log.debug("onTestStepStarted - {} {}", stepScenario.getKeyword(), stepScenario.getText());
         }
     }
 
@@ -82,7 +81,7 @@ public class TestEventListenerPlugin implements ConcurrentEventListener {
                 currentScenario.getCurrentStep().updateStatus(testStep.getResult().getStatus().name());
                 if (testStep.getResult().getStatus().equals(Status.FAILED))
                     currentScenario.getCurrentStep().setErrorMessage(testStep.getResult().getError().getMessage());
-                logger.debug("onTestStepFinished - {} {} {}",
+                log.debug("onTestStepFinished - {} {} {}",
                         currentScenario.getCurrentStep().getKeyword(),
                         currentScenario.getCurrentStep().getText(),
                         currentScenario.getCurrentStep().getStatus());
@@ -96,12 +95,12 @@ public class TestEventListenerPlugin implements ConcurrentEventListener {
         currentScenario.setStatus(testCaseFinished.getResult().getStatus().name());
         if (testCaseFinished.getResult().getStatus().equals(Status.FAILED))
             currentScenario.setErrorMessage(testCaseFinished.getResult().getError().getMessage());
-        logger.debug("onTestCaseFinished - status {}", getCurrentScenario().getStatus());
+        log.debug("onTestCaseFinished - status {}", getCurrentScenario().getStatus());
         globalExecutionContext.endScenario(currentScenario);
     }
 
     public void onTestRunFinished(TestRunFinished testRunFinished) {
-        logger.debug("onTestRunFinished");
+        log.debug("onTestRunFinished");
         globalExecutionContext.endExecution();
     }
 

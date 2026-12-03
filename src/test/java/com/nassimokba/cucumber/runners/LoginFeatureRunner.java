@@ -6,7 +6,7 @@ import io.cucumber.testng.CucumberOptions;
 @CucumberOptions(
         features = "src/test/resources/features/login.feature",
         glue = {"com/nassimokba/steps", "cucumber"},
-        plugin = {"pretty", "cucumber.plugin.TestEventListenerPlugin"}
+        plugin = {"pretty", "com.nassimokba.cucumber.plugin.TestEventListenerPlugin"}
 )
 public class LoginFeatureRunner extends AbstractTestNGCucumberTests {
 }
