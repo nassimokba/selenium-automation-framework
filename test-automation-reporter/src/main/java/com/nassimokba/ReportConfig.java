@@ -26,15 +26,15 @@ public class ReportConfig {
                         String reportName,
                         Path reportOutputPath,
                         Path reportArtifactsPath,
-                        String allureConfigPath,
-                        String allureLiveConfigPath) {
+                        Path allureConfigPath,
+                        Path allureLiveConfigPath) {
         this.reportType = reportType;
         this.reportName = reportName;
         this.reportPath = reportOutputPath;
         this.reportArtifactsPath = reportArtifactsPath;
         if (isAllure()) {
-            this.allureConfigPath = requireFile("report.allure.config", allureConfigPath);
-            this.allureLiveConfigPath = requireFile("report.allure.config.live", allureLiveConfigPath);
+            this.allureConfigPath = requireFile("report.allure.config", String.valueOf(allureConfigPath));
+            this.allureLiveConfigPath = requireFile("report.allure.config.live", String.valueOf(allureLiveConfigPath));
         }
     }
 
