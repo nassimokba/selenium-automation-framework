@@ -1,8 +1,9 @@
-package com.nassimokba.observer;
+package com.nassimokba.report;
 
 import com.nassimokba.*;
 import com.nassimokba.factory.AttachmentFactory;
 import com.nassimokba.model.Scenario;
+import com.nassimokba.observer.ExecutionObserver;
 import com.nassimokba.utils.DirectoryUtils;
 import com.nassimokba.utils.FileUtils;
 import lombok.extern.slf4j.Slf4j;

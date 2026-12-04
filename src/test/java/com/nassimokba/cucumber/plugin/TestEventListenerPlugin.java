@@ -1,5 +1,6 @@
 package com.nassimokba.cucumber.plugin;
 
+import com.nassimokba.ReportConfig;
 import com.nassimokba.context.GlobalExecutionContext;
 import com.nassimokba.context.SpringContext;
 import com.nassimokba.factory.FeatureFactory;
@@ -8,6 +9,8 @@ import com.nassimokba.factory.StepScenarioFactory;
 import com.nassimokba.model.Feature;
 import com.nassimokba.model.Scenario;
 import com.nassimokba.model.StepScenario;
+import com.nassimokba.report.ReportConfigFactory;
+import com.nassimokba.report.ReportObserver;
 import io.cucumber.plugin.ConcurrentEventListener;
 import io.cucumber.plugin.event.*;
 import lombok.extern.slf4j.Slf4j;
@@ -22,6 +25,8 @@ public class TestEventListenerPlugin implements ConcurrentEventListener {
 
     private final Map<URI, Feature> features = new LinkedHashMap<>();
     private GlobalExecutionContext globalExecutionContext;
+    private ReportObserver reportObserver;
+    private ReportConfig reportConfig;
 
     @Override
     public void setEventPublisher(EventPublisher eventPublisher) {
@@ -44,7 +49,6 @@ public class TestEventListenerPlugin implements ConcurrentEventListener {
     }
 
     private void onTestRunStarted(TestRunStarted testRunStarted) {
-
     }
 
     private void onTestSourceRead(TestSourceRead testSourceRead) {
@@ -53,14 +57,17 @@ public class TestEventListenerPlugin implements ConcurrentEventListener {
     }
 
     private void onTestCaseStarted(TestCaseStarted testCaseStarted) {
-        globalExecutionContext = SpringContext.getBean(GlobalExecutionContext.class);
-        globalExecutionContext.startTestExecution();
+        if (!isReporterInitialized()) {
+            init();
+            reportObserver.onExecutionStarted(reportConfig);
+        }
 
         Feature feature = features.get(testCaseStarted.getTestCase().getUri());
         Scenario scenario = ScenarioFactory.buildScenario(testCaseStarted.getTestCase(), feature);
         globalExecutionContext.startFeature(feature);
         globalExecutionContext.startScenario(scenario);
 
+        reportObserver.onScenarioStarted(scenario);
     }
 
     private void onTestStepStarted(TestStepStarted testStep) {
@@ -96,15 +103,27 @@ public class TestEventListenerPlugin implements ConcurrentEventListener {
         if (testCaseFinished.getResult().getStatus().equals(Status.FAILED))
             currentScenario.setErrorMessage(testCaseFinished.getResult().getError().getMessage());
         log.debug("onTestCaseFinished - status {}", getCurrentScenario().getStatus());
-        globalExecutionContext.endScenario(currentScenario);
+        reportObserver.onScenarioFinished(currentScenario);
+
     }
 
     public void onTestRunFinished(TestRunFinished testRunFinished) {
         log.debug("onTestRunFinished");
-        globalExecutionContext.endExecution();
+        reportObserver.onExecutionFinished(reportConfig);
     }
 
     private Scenario getCurrentScenario() {
         return globalExecutionContext.getCurrentScenario();
+    }
+
+    private void init() {
+        globalExecutionContext = SpringContext.getBean(GlobalExecutionContext.class);
+        reportObserver = SpringContext.getBean(ReportObserver.class);
+        ReportConfigFactory reportConfigFactory = SpringContext.getBean(ReportConfigFactory.class);
+        reportConfig = reportConfigFactory.load();
+    }
+
+    private boolean isReporterInitialized() {
+        return reportObserver != null;
     }
 }
