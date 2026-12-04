@@ -1,7 +1,7 @@
 package com.nassimokba.context;
 
+import com.nassimokba.ReportConfig;
 import com.nassimokba.model.Feature;
-import com.nassimokba.model.ReportConfig;
 import com.nassimokba.model.Scenario;
 import com.nassimokba.observer.ReportObserver;
 import com.nassimokba.utils.DateUtils;

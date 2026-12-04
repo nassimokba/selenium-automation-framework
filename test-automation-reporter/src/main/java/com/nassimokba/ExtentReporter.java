@@ -6,7 +6,6 @@ import com.aventstack.extentreports.Status;
 import com.aventstack.extentreports.markuputils.MarkupHelper;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.nassimokba.model.Attachment;
-import com.nassimokba.model.ReportConfig;
 import com.nassimokba.model.Scenario;
 import com.nassimokba.model.StepScenario;
 import lombok.extern.slf4j.Slf4j;

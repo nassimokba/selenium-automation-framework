@@ -1,7 +1,6 @@
 package com.nassimokba;
 
 import com.nassimokba.model.Attachment;
-import com.nassimokba.model.ReportConfig;
 import com.nassimokba.model.Scenario;
 import com.nassimokba.model.StepScenario;
 import com.nassimokba.utils.OSUtils;

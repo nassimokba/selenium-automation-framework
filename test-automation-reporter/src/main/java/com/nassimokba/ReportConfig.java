@@ -1,13 +1,14 @@
-package com.nassimokba.model;
+package com.nassimokba;
 
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+@Builder
 @Component
 @Getter
 public class ReportConfig {
@@ -21,16 +22,16 @@ public class ReportConfig {
     private Path allureConfigPath;
     private Path allureLiveConfigPath;
 
-    public ReportConfig(@Value("${report.type}") String reportType,
-                        @Value("${report.name}") String reportName,
-                        @Value("${report.output.path}") String reportOutputPath,
-                        @Value("${report.artifacts.path}") String reportArtifactsPath,
-                        @Value("${report.allure.config}") String allureConfigPath,
-                        @Value("${report.allure.config.live}") String allureLiveConfigPath) {
+    public ReportConfig(String reportType,
+                        String reportName,
+                        Path reportOutputPath,
+                        Path reportArtifactsPath,
+                        String allureConfigPath,
+                        String allureLiveConfigPath) {
         this.reportType = reportType;
         this.reportName = reportName;
-        this.reportPath = Path.of(reportOutputPath);
-        this.reportArtifactsPath = Path.of(reportArtifactsPath);
+        this.reportPath = reportOutputPath;
+        this.reportArtifactsPath = reportArtifactsPath;
         if (isAllure()) {
             this.allureConfigPath = requireFile("report.allure.config", allureConfigPath);
             this.allureLiveConfigPath = requireFile("report.allure.config.live", allureLiveConfigPath);

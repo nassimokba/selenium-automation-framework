@@ -1,6 +1,6 @@
 package com.nassimokba.observer;
 
-import com.nassimokba.model.ReportConfig;
+import com.nassimokba.ReportConfig;
 import com.nassimokba.model.Scenario;
 
 public interface ExecutionObserver {
