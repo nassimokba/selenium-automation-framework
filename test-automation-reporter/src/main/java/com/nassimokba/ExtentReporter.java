@@ -37,8 +37,8 @@ public class ExtentReporter implements IReporter {
         this.reportConfig = reportConfig;
         String path = Path.of(reportConfig.getReportPath().toString(), String.format("%s.html", reportConfig.getReportName())).toString();
         ExtentSparkReporter extentSparkReporter = new ExtentSparkReporter(path);
-        extentSparkReporter.config().setDocumentTitle("Cucumber Test Report");
-        extentSparkReporter.config().setReportName("Selenium Test Automation Report");
+        extentSparkReporter.config().setDocumentTitle(reportConfig.getReportName());
+        extentSparkReporter.config().setReportName(reportConfig.getReportName());
         extentSparkReporter.config().setCss(addCustomCss());
 
         extent = new ExtentReports();
