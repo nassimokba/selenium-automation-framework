@@ -24,7 +24,6 @@ public class BrowserMonitor {
     public void start() {
         logInspector = webdriverManager.getWebdriver().createLogInspector();
         network = webdriverManager.getWebdriver().createNetwork();
-        webdriverManager.getWebdriver().addRequestBodyCollector();
 
         logInspector.onConsoleEntry(e -> {
             if (LogLevel.ERROR.equals(e.getLevel())) {
@@ -40,9 +39,8 @@ public class BrowserMonitor {
             long status = request.getResponseData().getStatus();
             if (status >= 400) {
                 RequestData requestData = request.getRequest();
-                String body = null;
-                if ("POST".equalsIgnoreCase(requestData.getMethod())) body = fetchBody(requestData.getRequestId());
-                NetworkError error = new NetworkError(Instant.ofEpochMilli(request.getTimestamp()), requestData.getMethod(), requestData.getUrl(), status, body);
+                NetworkError error = new NetworkError(Instant.ofEpochMilli(request.getTimestamp()),
+                        requestData.getMethod(), requestData.getUrl(), status);
                 observers.forEach(o -> o.onNetworkError(error));
             }
         });
@@ -51,13 +49,5 @@ public class BrowserMonitor {
     public void stop() {
         if (logInspector != null) logInspector.close();
         if (network != null) network.close();
-    }
-
-    private String fetchBody(String requestId) {
-        try {
-            return webdriverManager.getWebdriver().getRequestBody(requestId).toString();
-        } catch (RuntimeException ex) {
-            return null; // body not retained; the failed call is still reported
-        }
     }
 }
