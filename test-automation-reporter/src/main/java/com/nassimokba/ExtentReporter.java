@@ -88,7 +88,10 @@ public class ExtentReporter implements IReporter {
 
     @Override
     public void addEnvironmentInfo(Map<String, String> environmentInfo) {
-        environmentInfo.forEach(extent::setSystemInfo);
+        for (Map.Entry<String, String> info : environmentInfo.entrySet()) {
+            if (isUrl(info.getValue())) extent.setSystemInfo(toBold(info.getKey()), toLink(info.getValue()));
+            else extent.setSystemInfo(toBold(info.getKey()), info.getValue());
+        }
     }
 
     private ExtentTest getOrCreateFeature(String featureName) {
@@ -134,5 +137,17 @@ public class ExtentReporter implements IReporter {
         html.append("</ol>");
 
         return html.toString();
+    }
+
+    private boolean isUrl(String value) {
+        return value != null && (value.startsWith("http://") || value.startsWith("https://"));
+    }
+
+    private String toLink(String url) {
+        return String.format("<a href=\"%s\" target=\"_blank\" rel=\"noopener\">%s</a>", url, url);
+    }
+
+    private String toBold(String text) {
+        return String.format("<b>%s</b>", text);
     }
 }
