@@ -14,5 +14,4 @@ public class DirectoryUtils {
             throw new UncheckedIOException(String.format("Could not create directory %s", path), e);
         }
     }
-
 }
