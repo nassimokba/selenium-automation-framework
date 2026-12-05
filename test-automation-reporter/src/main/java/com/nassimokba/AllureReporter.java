@@ -44,7 +44,7 @@ public class AllureReporter implements IReporter {
         this.reportArtifactsPath = reportConfig.getReportArtifactsPath();
         allureReport = new AllureLifecycle(new FileSystemResultsWriter(reportArtifactsPath));
         key = AllureExternalKey.random(AllureReporter.class);
-        createEnvironmentFile(reportConfig.getEnvironmentInfo());
+        addEnvironmentInfo(reportConfig.getEnvironmentInfo());
     }
 
     @Override
@@ -107,7 +107,8 @@ public class AllureReporter implements IReporter {
         log.info("To open the report, run this command in your terminal: {}", openCommand);
     }
 
-    private void createEnvironmentFile(Map<String, String> environmentInfo) {
+    @Override
+    public void addEnvironmentInfo(Map<String, String> environmentInfo) {
         String content = environmentInfo.entrySet().stream()
                 .map(entry -> entry.getKey() + "=" + entry.getValue())
                 .collect(Collectors.joining(System.lineSeparator()));

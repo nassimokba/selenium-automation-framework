@@ -43,6 +43,7 @@ public class ExtentReporter implements IReporter {
 
         extent = new ExtentReports();
         extent.attachReporter(extentSparkReporter);
+        addEnvironmentInfo(reportConfig.getEnvironmentInfo());
     }
 
     @Override
@@ -83,6 +84,11 @@ public class ExtentReporter implements IReporter {
     @Override
     public boolean isReportCreated() {
         return extent != null;
+    }
+
+    @Override
+    public void addEnvironmentInfo(Map<String, String> environmentInfo) {
+        environmentInfo.forEach(extent::setSystemInfo);
     }
 
     private ExtentTest getOrCreateFeature(String featureName) {
