@@ -3,6 +3,8 @@ package com.nassimokba;
 import com.nassimokba.model.Attachment;
 import com.nassimokba.model.Scenario;
 import com.nassimokba.model.StepScenario;
+import com.nassimokba.utils.DirectoryUtils;
+import com.nassimokba.utils.FileUtils;
 import com.nassimokba.utils.OSUtils;
 import io.qameta.allure.AllureExternalKey;
 import io.qameta.allure.AllureLifecycle;
@@ -21,7 +23,9 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Component
@@ -40,6 +44,7 @@ public class AllureReporter implements IReporter {
         this.reportArtifactsPath = reportConfig.getReportArtifactsPath();
         allureReport = new AllureLifecycle(new FileSystemResultsWriter(reportArtifactsPath));
         key = AllureExternalKey.random(AllureReporter.class);
+        createEnvironmentFile(reportConfig.getEnvironmentInfo());
     }
 
     @Override
@@ -100,6 +105,15 @@ public class AllureReporter implements IReporter {
         String path = reportPath.toString().replace('\\', '/');
         String openCommand = String.format(".node/node_modules/.bin/allure open \"%s\"", path);
         log.info("To open the report, run this command in your terminal: {}", openCommand);
+    }
+
+    private void createEnvironmentFile(Map<String, String> environmentInfo) {
+        String content = environmentInfo.entrySet().stream()
+                .map(entry -> entry.getKey() + "=" + entry.getValue())
+                .collect(Collectors.joining(System.lineSeparator()));
+
+        DirectoryUtils.createDirectory(reportArtifactsPath);
+        FileUtils.writeContentToFile(reportArtifactsPath.resolve("environment.properties"), content);
     }
 
     private void addAttachements(Scenario scenario) {
