@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Map;
 
 @Builder
 @Component
@@ -21,17 +22,20 @@ public class ReportConfig {
     private Path reportArtifactsPath;
     private Path allureConfigPath;
     private Path allureLiveConfigPath;
+    private Map<String, String> environmentInfo;
 
     public ReportConfig(String reportType,
                         String reportName,
                         Path reportOutputPath,
                         Path reportArtifactsPath,
                         Path allureConfigPath,
-                        Path allureLiveConfigPath) {
+                        Path allureLiveConfigPath,
+                        Map<String, String> environmentInfo) {
         this.reportType = reportType;
         this.reportName = reportName;
         this.reportPath = reportOutputPath;
         this.reportArtifactsPath = reportArtifactsPath;
+        this.environmentInfo = environmentInfo;
         if (isAllure()) {
             this.allureConfigPath = requireFile("report.allure.config", String.valueOf(allureConfigPath));
             this.allureLiveConfigPath = requireFile("report.allure.config.live", String.valueOf(allureLiveConfigPath));
