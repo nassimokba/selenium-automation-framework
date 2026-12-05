@@ -19,6 +19,8 @@ public class ScenarioFactory {
                 .id(tag)
                 .startTime(Instant.now())
                 .description(testCase.getName())
+                .consoleError(new ArrayList<>())
+                .networkError(new ArrayList<>())
                 .stepList(new ArrayList<>())
                 .attachments(new ArrayList<>())
                 .build();
