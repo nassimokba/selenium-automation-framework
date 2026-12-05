@@ -19,7 +19,7 @@ import java.nio.file.Files;
 @Slf4j
 public class CucumberHooks {
 
-    @Value("${base.url}")
+    @Value("${${environment}.base.url}")
     private String baseUrl;
 
     @Autowired
