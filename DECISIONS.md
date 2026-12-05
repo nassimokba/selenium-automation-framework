@@ -9,6 +9,8 @@
 * Inject `WebdriverConfig` into `WebdriverManager` via constructor injection, and have it pass the config to
   `WebdriverFactory` when creating the driver.
 * Replace the individual parameters of `WebdriverFactory` with a single `WebdriverConfig` parameter.
+* Drop request bodies capture because Selenium offers no supported API for them, and the previous approach depended on
+  getBiDi (), which is deprecated for removal.
 
 ### Reporting
 
