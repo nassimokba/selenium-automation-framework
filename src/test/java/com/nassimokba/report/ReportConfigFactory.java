@@ -4,7 +4,6 @@ import com.nassimokba.IReporterConfig;
 import com.nassimokba.ReportConfig;
 import com.nassimokba.utils.DateUtils;
 import com.nassimokba.utils.DirectoryUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -43,9 +42,9 @@ public class ReportConfigFactory implements IReporterConfig {
         Path artifactsPath = DirectoryUtils.createDirectory(Path.of(reportArtifactsPath).resolve(folder));
 
         Map<String, String> environmentInfo = new LinkedHashMap<>();
-        environmentInfo.put("Environment", StringUtils.capitalize(environment));
+        environmentInfo.put("Environment", environment.toUpperCase());
         environmentInfo.put("URL", baseUrl);
-        environmentInfo.put("Browser", StringUtils.capitalize(browser));
+        environmentInfo.put("Browser", browser.toUpperCase());
 
         ReportConfig.ReportConfigBuilder reportConfigBuilder = ReportConfig.builder()
                 .reportType(reportType)
