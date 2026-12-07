@@ -50,6 +50,14 @@ jobs:
           java-version: 21
           cache: maven
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Allure 3 CLI
+        run: npm install -g allure
+
       - name: Run tests
         env:
           BROWSER: ${{ inputs.browser || vars.WEBDRIVER_BROWSER }}
