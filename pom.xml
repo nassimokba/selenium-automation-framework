@@ -19,8 +19,8 @@
         <logback.version>1.5.6</logback.version>
         <allure.version>3.0.0</allure.version>
         <allure.cli.version>2.44.0</allure.cli.version>
-        <selenium.core.version>1.0</selenium.core.version>
-        <test.automation.reporter.version>1.0</test.automation.reporter.version>
+        <selenium.core.version>1.0.3</selenium.core.version>
+        <test.automation.reporter.version>1.0.1</test.automation.reporter.version>
         <maven.surfire.plugin.version>3.5.2</maven.surfire.plugin.version>
         <maven.dependency.plugin.version>3.6.1</maven.dependency.plugin.version>
     </properties>
