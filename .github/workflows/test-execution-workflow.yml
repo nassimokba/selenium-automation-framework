@@ -58,6 +58,11 @@ jobs:
       - name: Install Allure 3 CLI
         run: npm install -g allure
 
+      - name: Verify Allure CLI
+        run: |
+            ls -lah .node/node_modules/.bin/
+            .node/node_modules/.bin/allure --version
+
       - name: Run tests
         env:
           BROWSER: ${{ inputs.browser || vars.WEBDRIVER_BROWSER }}
