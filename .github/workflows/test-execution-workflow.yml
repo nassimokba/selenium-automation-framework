@@ -3,9 +3,29 @@ name: tests
 on:
   workflow_dispatch:
     inputs:
-      browser:
-        description: Browser
-        default: firefox
+      inputs:
+        browser:
+          description: Browser
+          type: choice
+          options: [ firefox, chrome, edge ]
+          default: firefox
+        base_url:
+          description: Base URL (leave empty to use the environment value)
+          type: string
+          required: false
+        tags:
+          description: Cucumber tags, e.g. "@login and not @wip"
+          type: string
+          required: false
+        headless:
+          description: Run headless
+          type: boolean
+          default: true
+        reporter:
+          description: Reporter
+          type: choice
+          options: [ allure, extent ]
+          default: allure
 
 concurrency:
   group: tests-report
@@ -27,13 +47,20 @@ jobs:
           cache: maven
 
       - name: Run tests
+        env:
+          BROWSER: ${{ inputs.browser || vars.WEBDRIVER_BROWSER }}
+          BASE_URL: ${{ inputs.base_url || vars.BASE_URL }}
+          TAGS: ${{ inputs.tags }}
+          HEADLESS: ${{ inputs.headless }}
+          REPORTER: ${{ inputs.reporter || vars.REPORTER || 'allure' }}
         run: >
           mvn --batch-mode test
           -Dtest=AllFeaturesRunner
-          -Dbase.url="${{ vars.BASE_URL }}"
-          -Dwebdriver.browser="${{ inputs.browser || vars.WEBDRIVER_BROWSER }}"
-          -Dwebdriver.headless=true
-          -Dreport.type="${{ vars.REPORTER || 'allure' }}"
+          -Dbase.url="$BASE_URL"
+          -Dwebdriver.browser="$BROWSER"
+          -Dwebdriver.headless="$HEADLESS"
+          -Dreport.type="$REPORTER"
+          ${TAGS:+-Dcucumber.filter.tags="$TAGS"}
 
       - name: Add index page pointing to the latest report
         if: always()
