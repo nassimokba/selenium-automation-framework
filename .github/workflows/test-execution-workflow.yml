@@ -7,21 +7,26 @@ on:
         description: Browser
         type: choice
         options: [ firefox, chrome, edge ]
+        required: true
         default: firefox
-      base_url:
-        description: Base URL (leave empty to use the environment value)
-        type: string
-        required: false
-      tags:
-        description: Cucumber tags, e.g. "@login and not @wip"
-        type: string
-        required: false
+      environment:
+        description: Environment
+        type: choice
+        options: [ prod ]
+        required: true
+        default: prod
+      feature:
+        description: Feature
+        type: choice
+        options: [ All features, Login, Booking ]
+        required: true
+        default: [ All features ]
       headless:
         description: Run headless
         type: boolean
         default: true
       reporter:
-        description: Reporter
+        description: Type of report
         type: choice
         options: [ allure, extent ]
         default: allure
@@ -48,18 +53,27 @@ jobs:
       - name: Run tests
         env:
           BROWSER: ${{ inputs.browser || vars.WEBDRIVER_BROWSER }}
-          BASE_URL: ${{ inputs.base_url || vars.BASE_URL }}
-          TAGS: ${{ inputs.tags }}
+          ENVIRONMNET: ${{ inputs.environment }}
+          PROD_URL: ${{ vars.PROD_URL }}
+          QA_URL: ${{ vars.QA_URL }}
+          DEV_URL: ${{ vars.DEV_URL }}
+          FEATURE: ${{ inputs.feature }}
           HEADLESS: ${{ inputs.headless }}
           REPORTER: ${{ inputs.reporter || vars.REPORTER || 'allure' }}
-        run: >
+        run: |
+          case "$ENVIRONMENT" in
+            prod) BASE_URL="$PROD_URL";;
+            qa) BASE_URL="$QA_URL";;
+            dev) BASE_URL="$DEV_URL";;
+            *) echo "Unknown environment: $ENVIRONMENT" exit 1;;
+          
+          echo "Running $FEATURE tests in $ENVIRONMENT: $BASE_URL"
           mvn --batch-mode test
-          -Dtest=AllFeaturesRunner
+          -Dtest="$FEATURE"
           -Dbase.url="$BASE_URL"
           -Dwebdriver.browser="$BROWSER"
           -Dwebdriver.headless="$HEADLESS"
           -Dreport.type="$REPORTER"
-          ${TAGS:+-Dcucumber.filter.tags="$TAGS"}
 
       - name: Add index page pointing to the latest report
         if: always()
