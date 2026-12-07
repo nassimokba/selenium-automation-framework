@@ -18,9 +18,9 @@ on:
       feature:
         description: Feature
         type: choice
-        options: [ All features, Login, Booking ]
+        options: [ AllFeatures, Login, Booking ]
         required: true
-        default: [ All features ]
+        default: AllFeatures
       headless:
         description: Run headless
         type: boolean
@@ -53,7 +53,7 @@ jobs:
       - name: Run tests
         env:
           BROWSER: ${{ inputs.browser || vars.WEBDRIVER_BROWSER }}
-          ENVIRONMNET: ${{ inputs.environment }}
+          ENVIRONMENT: ${{ inputs.environment }}
           PROD_URL: ${{ vars.PROD_URL }}
           QA_URL: ${{ vars.QA_URL }}
           DEV_URL: ${{ vars.DEV_URL }}
@@ -65,15 +65,21 @@ jobs:
             prod) BASE_URL="$PROD_URL";;
             qa) BASE_URL="$QA_URL";;
             dev) BASE_URL="$DEV_URL";;
-            *) echo "Unknown environment: $ENVIRONMENT" exit 1;;
+            *) echo "Unknown environment: $ENVIRONMENT"; exit 1;;
+          esac
+          
+          if [ -z "$BASE_URL" ]; then
+            echo "URL not configured for environment: $ENVIRONMENT"
+            exit 1
+          fi
           
           echo "Running $FEATURE tests in $ENVIRONMENT: $BASE_URL"
-          mvn --batch-mode test
-          -Dtest="$FEATURE"
-          -Dbase.url="$BASE_URL"
-          -Dwebdriver.browser="$BROWSER"
-          -Dwebdriver.headless="$HEADLESS"
-          -Dreport.type="$REPORTER"
+          mvn --batch-mode test \
+            -Dtest="$FEATURE"Runner \
+            -Dbase.url="$BASE_URL" \
+            -Dwebdriver.browser="$BROWSER" \
+            -Dwebdriver.headless="$HEADLESS" \
+            -Dreport.type="$REPORTER"
 
       - name: Add index page pointing to the latest report
         if: always()
