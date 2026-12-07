@@ -1,12 +1,22 @@
 name: tests
 
 on:
-  pull_request:
+  workflow_dispatch:
+    inputs:
+      browser:
+        description: Browser
+        default: firefox
+
+concurrency:
+  group: tests-report
+  cancel-in-progress: false
 
 jobs:
   test:
     runs-on: ubuntu-latest
     environment: test
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -18,11 +28,21 @@ jobs:
 
       - name: Run tests
         run: >
-          mvn --batch-mode test 
-          -Dtest=AllFeaturesRunner 
-          -Dbase.url=${{vars.BASE_URL}}
-          -Dwebdriver.browser=${{vars.WEBDRIVER_BROWSER}}
-          -Dreport=${{vars.REPORTER || 'allure'}}
+          mvn --batch-mode test
+          -Dtest=AllFeaturesRunner
+          -Dbase.url="${{ vars.BASE_URL }}"
+          -Dwebdriver.browser="${{ inputs.browser || vars.WEBDRIVER_BROWSER }}"
+          -Dwebdriver.headless=true
+          -Dreport.type="${{ vars.REPORTER || 'allure' }}"
+
+      - name: Add index page pointing to the latest report
+        if: always()
+        run: |
+          latest=$(ls -d reports/*_allure 2>/dev/null | sort | tail -n 1)
+          if [ -n "$latest" ]; then
+            name=$(basename "$latest")
+            echo "<!doctype html><meta charset=\"utf-8\"><meta http-equiv=\"refresh\" content=\"0; url=./$name/\"><a href=\"./$name/\">Latest report</a>" > reports/index.html
+          fi
 
       - name: Upload reports
         if: always()
@@ -32,10 +52,10 @@ jobs:
           path: reports
 
       - name: Publish reports
-        if: always() && github.ref == 'refs/heads/main'
+        if: always()
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: develop
+          publish_branch: gh-pages
           publish_dir: reports
           keep_files: true
