@@ -3,29 +3,28 @@ name: tests
 on:
   workflow_dispatch:
     inputs:
-      inputs:
-        browser:
-          description: Browser
-          type: choice
-          options: [ firefox, chrome, edge ]
-          default: firefox
-        base_url:
-          description: Base URL (leave empty to use the environment value)
-          type: string
-          required: false
-        tags:
-          description: Cucumber tags, e.g. "@login and not @wip"
-          type: string
-          required: false
-        headless:
-          description: Run headless
-          type: boolean
-          default: true
-        reporter:
-          description: Reporter
-          type: choice
-          options: [ allure, extent ]
-          default: allure
+      browser:
+        description: Browser
+        type: choice
+        options: [ firefox, chrome, edge ]
+        default: firefox
+      base_url:
+        description: Base URL (leave empty to use the environment value)
+        type: string
+        required: false
+      tags:
+        description: Cucumber tags, e.g. "@login and not @wip"
+        type: string
+        required: false
+      headless:
+        description: Run headless
+        type: boolean
+        default: true
+      reporter:
+        description: Reporter
+        type: choice
+        options: [ allure, extent ]
+        default: allure
 
 concurrency:
   group: tests-report
