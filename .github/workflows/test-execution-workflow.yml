@@ -84,10 +84,16 @@ jobs:
       - name: Add index page pointing to the latest report
         if: always()
         run: |
-          latest=$(ls -d reports/*_allure 2>/dev/null | sort | tail -n 1)
+          mkdir -p reports
+
+          latest=$(find reports -maxdepth 1 -type d -name '*_allure' | sort | tail -n 1)
+
           if [ -n "$latest" ]; then
             name=$(basename "$latest")
             echo "<!doctype html><meta charset=\"utf-8\"><meta http-equiv=\"refresh\" content=\"0; url=./$name/\"><a href=\"./$name/\">Latest report</a>" > reports/index.html
+          else
+            echo "No Allure report found"
+            echo "<h1>No Allure report available</h1>" > reports/index.html
           fi
 
       - name: Upload reports
@@ -96,6 +102,18 @@ jobs:
         with:
           name: reports
           path: reports
+
+      - name: Verify reports before publishing
+        if: always()
+        run: |
+          echo "Reports directory:"
+          ls -lah reports/
+
+          echo "Report contents:"
+          find reports -maxdepth 3 -type f | head -50
+
+          echo "Total report size:"
+          du -sh reports/
 
       - name: Publish reports
         if: always()
