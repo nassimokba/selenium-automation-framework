@@ -55,13 +55,15 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install Allure 3 CLI
-        run: npm install -g allure
+      - name: Install Allure CLI
+        run: |
+          npm install --prefix .node allure
+          .node/node_modules/.bin/allure --version
 
       - name: Verify Allure CLI
         run: |
-            ls -lah .node/node_modules/.bin/
-            .node/node_modules/.bin/allure --version
+          ls -lah .node/node_modules/.bin/
+          .node/node_modules/.bin/allure --version
 
       - name: Run tests
         env:
